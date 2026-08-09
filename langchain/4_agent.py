@@ -4,6 +4,7 @@ from langchain_nvidia_ai_endpoints import ChatNVIDIA
 from langchain_core.tools import tool
 from dotenv import load_dotenv
 import os
+from langchain_groq import ChatGroq
 load_dotenv()
 
 from langchain.agents import create_agent
@@ -29,14 +30,17 @@ def divide(a:int , b:int) -> int:
     return a/b
     
 
-client = ChatNVIDIA(
-  model="deepseek-ai/deepseek-v4-pro",
-  api_key=os.getenv("NVIDIA_API_KEY", "$NVIDIA_API_KEY"), 
-  temperature=1,
-  top_p=0.95,
-  max_tokens=16384,
-#   chat_template_kwargs = {"thinking":False},
+client = ChatGroq(
+    model="qwen/qwen3.6-27b",
+    api_key=os.getenv("GROQ_API_KEY", "$GROQ_API_KEY"), 
+    temperature=0,
+    max_tokens=None,
+    reasoning_format="parsed",
+    timeout=None,
+    max_retries=2,
+    # other params...
 )
+
 
 prompt = ChatPromptTemplate([
     ("system" , "you are a helpful assistant . you can use tools  and answer the question "),
